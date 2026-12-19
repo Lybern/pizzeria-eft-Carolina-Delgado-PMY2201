@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Permisos personalizados para proteger el ContentProvider de pedidos -->
+    <permission
+        android:name="com.example.pizzeriaeft.permission.READ_PEDIDOS"
+        android:description="@string/perm_read_pedidos_desc"
+        android:label="@string/perm_read_pedidos_label"
+        android:protectionLevel="normal" />
+
+    <permission
+        android:name="com.example.pizzeriaeft.permission.WRITE_PEDIDOS"
+        android:description="@string/perm_write_pedidos_desc"
+        android:label="@string/perm_write_pedidos_label"
+        android:protectionLevel="normal" />
+
+    <uses-permission android:name="com.example.pizzeriaeft.permission.READ_PEDIDOS" />
+    <uses-permission android:name="com.example.pizzeriaeft.permission.WRITE_PEDIDOS" />
+
+    <!-- Permisos del sistema para BroadcastReceiver (Wi-Fi/red) y Service de notificaciones -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+
+    <application
+        android:name=".PizzeriaApplication"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.PizzeriaEFT">
+
+        <!-- Activity principal (LAUNCHER): Autenticación segura, Panel Operativo y Portal Cliente -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.PizzeriaEFT"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Activity 2: Personalizador de pedidos con Intent Filter ACTION_SEND (texto externo) -->
+        <activity
+            android:name=".NuevoPedidoActivity"
+            android:exported="true"
+            android:label="@string/titulo_nuevo_pedido"
+            android:theme="@style/Theme.PizzeriaEFT"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+
+        <!-- Activity 3: Seguimiento en vivo, Repartidores y ContentProvider con Deep Link ACTION_VIEW -->
+        <activity
+            android:name=".SeguimientoPedidosActivity"
+            android:exported="true"
+            android:label="@string/titulo_seguimiento_pedidos"
+            android:theme="@style/Theme.PizzeriaEFT"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:host="pedido"
+                    android:scheme="pizzeria" />
+            </intent-filter>
+        </activity>
+
+        <!-- Service en segundo plano para alertas automáticas, recordatorios y sincronización SQLite -->
+        <service
+            android:name=".service.PedidoNotificacionService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <!-- Content Provider respaldado por SQLite con permisos explícitos de lectura/escritura -->
+        <provider
+            android:name=".provider.PedidosContentProvider"
+            android:authorities="com.example.pizzeriaeft.provider"
+            android:exported="true"
+            android:readPermission="com.example.pizzeriaeft.permission.READ_PEDIDOS"
+            android:writePermission="com.example.pizzeriaeft.permission.WRITE_PEDIDOS" />
+
+        <!-- Broadcast Receiver declarado con Intent Filter para eventos del sistema y pedidos -->
+        <receiver
+            android:name=".receiver.SistemaEventosReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.AIRPLANE_MODE_CHANGED" />
+                <action android:name="android.intent.action.BATTERY_LOW" />
+                <action android:name="com.example.pizzeriaeft.ACTION_PEDIDO_ACTUALIZADO" />
+            </intent-filter>
+        </receiver>
+    </application>
+
+</manifest>

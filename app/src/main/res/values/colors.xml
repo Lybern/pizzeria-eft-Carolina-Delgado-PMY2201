@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="obsidian_bg">#FF141312</color>
+    <color name="ember_primary">#FFFF7A45</color>
+    <color name="amber_secondary">#FFFFB86A</color>
+    <color name="warm_flour">#FFE6E1DF</color>
+    <color name="wild_basil">#FF587B66</color>
+</resources>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Borde artesanal dorado de la porción de pizza -->
+    <path
+        android:fillColor="#FFB86A"
+        android:pathData="M28,36 C42,24 66,24 80,36 L75,43 C64,34 44,34 33,43 Z" />
+    <!-- Cuerpo queso fundido -->
+    <path
+        android:fillColor="#FF7A45"
+        android:pathData="M33,43 C44,34 64,34 75,43 L54,82 Z" />
+    <!-- Ingredientes: pepperoni artesanal -->
+    <path
+        android:fillColor="#93000A"
+        android:pathData="M48,48 m-4.5,0 a4.5,4.5 0 1,0 9,0 a4.5,4.5 0 1,0 -9,0" />
+    <path
+        android:fillColor="#93000A"
+        android:pathData="M61,51 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" />
+    <path
+        android:fillColor="#93000A"
+        android:pathData="M54,64 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" />
+    <!-- Hoja de albahaca fresca -->
+    <path
+        android:fillColor="#AACFB7"
+        android:pathData="M52,55 C55,52 59,53 58,57 C56,59 53,58 52,55 Z" />
+</vector>

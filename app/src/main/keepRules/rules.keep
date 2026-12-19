@@ -1,0 +1,5 @@
+# Reglas R8 para preservar anotaciones @Promocionable en tiempo de ejecución
+# y modelos de dominio en compilaciones release optimizadas.
+-keepattributes RuntimeVisibleAnnotations,Signature
+-keep @com.example.pizzeriaeft.model.Promocionable class * { *; }
+-keep class com.example.pizzeriaeft.model.Promocionable { *; }

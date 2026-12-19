@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Medallón oscuro cálido con borde brasa -->
+    <path
+        android:fillColor="#211F1E"
+        android:strokeColor="#FF7A45"
+        android:strokeWidth="2"
+        android:pathData="M24,3 A21,21 0 1,0 24,45 A21,21 0 1,0 24,3 Z" />
+    <!-- Borde masa madre -->
+    <path
+        android:fillColor="#FFB86A"
+        android:pathData="M11,17 C18,11 30,11 37,17 L34.5,20.5 C28.5,15.5 19.5,15.5 13.5,20.5 Z" />
+    <!-- Triángulo de pizza artesanal -->
+    <path
+        android:fillColor="#FF7A45"
+        android:pathData="M13.5,20.5 C19.5,15.5 28.5,15.5 34.5,20.5 L24,39 Z" />
+    <!-- Pepperoni -->
+    <path
+        android:fillColor="#690005"
+        android:pathData="M21,23.5 m-2.2,0 a2.2,2.2 0 1,0 4.4,0 a2.2,2.2 0 1,0 -4.4,0" />
+    <path
+        android:fillColor="#690005"
+        android:pathData="M27.5,25 m-2,0 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0" />
+    <path
+        android:fillColor="#690005"
+        android:pathData="M24,31 m-2,0 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0" />
+    <!-- Hoja albahaca Wild Basil -->
+    <path
+        android:fillColor="#AACFB7"
+        android:pathData="M23,27 C24.5,25.5 26.8,26 26.2,28 C25,29 23.5,28.5 23,27 Z" />
+</vector>

@@ -43,12 +43,13 @@ class PromocionesYExcepcionesTest {
 
     @Test
     fun jerarquiaExcepciones_conservaMensajeYMetadatos() {
-        val stockEx = PizzeriaException.StockInsuficienteException(
+        val stockEx: PizzeriaException = PizzeriaException.StockInsuficienteException(
             faltantes = mapOf("Pepperoni" to 2),
             mensaje = "Falta pepperoni en bodega."
         )
-        assertTrue(stockEx is PizzeriaException)
-        assertTrue(stockEx.faltantes["Pepperoni"] == 2)
+        assertTrue(stockEx is PizzeriaException.StockInsuficienteException)
+        val especifica = stockEx as PizzeriaException.StockInsuficienteException
+        assertTrue(especifica.faltantes["Pepperoni"] == 2)
         assertTrue(stockEx.mensajeUsuario.contains("pepperoni", ignoreCase = true))
     }
 }

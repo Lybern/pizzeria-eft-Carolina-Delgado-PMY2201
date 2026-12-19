@@ -18,7 +18,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 
 /**
- * Esquema de colores Material Theme 3 oscuro basado en el diseño Stitch "Artisan Flame & Glass".
+ * Esquema de colores Material Theme 3 oscuro con la identidad "Artisan Flame & Glass".
  */
 private val PizzeriaDarkColorScheme = darkColorScheme(
     primary = EmberPrimary,
@@ -93,7 +93,7 @@ private fun PizzeriaThemePreview() {
                 )
                 Card {
                     Text(
-                        text = "Superficie Material 3 con paleta Stitch",
+                        text = "Superficie Material 3 · Artisan Flame & Glass",
                         style = MaterialTheme.typography.bodyMedium,
                         modifier = Modifier.padding(14.dp)
                     )

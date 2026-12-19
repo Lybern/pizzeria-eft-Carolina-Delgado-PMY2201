@@ -75,7 +75,7 @@ import com.example.pizzeriaeft.viewmodel.DashboardViewModel
 import com.example.pizzeriaeft.viewmodel.PedidosViewModel
 
 /**
- * Menú Artesanal estilo Stitch para el **Portal Cliente**:
+ * Menú Artesanal "Artisan Flame & Glass" para el **Portal Cliente**:
  * - Selector Express 25 min / Retiro en Horno.
  * - Hero editorial Margherita di Bufala + cápsulas *Secretos del Horno* (`.webp`).
  * - Filtros por categoría, agregado rápido, personalizador y barra flotante *"Al Horno →"*.
@@ -140,7 +140,7 @@ fun ClienteMenuScreen(
                 }
             }
 
-            // Hero Editorial Selección Maestro (Stitch)
+            // Hero Editorial Selección Maestro
             pizzas.firstOrNull()?.let { destacada ->
                 item(key = "hero_maestro") {
                     HeroPizzaCard(
@@ -151,7 +151,7 @@ fun ClienteMenuScreen(
                 }
             }
 
-            // Cápsulas Secretos del Horno (reutilizando tus 4 imágenes .webp)
+            // Cápsulas Secretos del Horno (imágenes editoriales .webp)
             item(key = "secretos_horno") {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {

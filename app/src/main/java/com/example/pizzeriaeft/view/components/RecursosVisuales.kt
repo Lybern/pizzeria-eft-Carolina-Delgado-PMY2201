@@ -67,7 +67,7 @@ fun AnimacionHornoLottie(
 }
 
 /**
- * Insignia tipo cápsula del sistema de diseño Stitch ("Artisan Flame & Glass").
+ * Insignia tipo cápsula del sistema visual "Artisan Flame & Glass".
  */
 @Composable
 fun StitchPillBadge(

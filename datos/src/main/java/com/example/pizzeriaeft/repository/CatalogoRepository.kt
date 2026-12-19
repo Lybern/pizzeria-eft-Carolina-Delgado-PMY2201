@@ -383,7 +383,7 @@ object CatalogoRepositoryLocal : CatalogoRepository {
         InsumoInventario("Albahaca Fresca", 20, minimoAlerta = 5),
         InsumoInventario("Champiñones", 14, minimoAlerta = 5),
         InsumoInventario("Prosciutto", 10, minimoAlerta = 4),
-        InsumoInventario("Trufa Negra", 4, minimoAlerta = 5), // En alerta intencional para demostrar alertas de inventario
+        InsumoInventario("Trufa Negra", 4, minimoAlerta = 5), // Stock bajo mínimo para activar alertas de reposición
         InsumoInventario("Miel Picante", 12, minimoAlerta = 4),
         InsumoInventario("Rúcula Silvestre", 12, minimoAlerta = 4),
         InsumoInventario("Queso Gorgonzola", 10, minimoAlerta = 4)

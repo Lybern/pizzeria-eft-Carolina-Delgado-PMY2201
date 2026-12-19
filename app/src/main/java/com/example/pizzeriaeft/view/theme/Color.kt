@@ -3,7 +3,7 @@ package com.example.pizzeriaeft.view.theme
 import androidx.compose.ui.graphics.Color
 
 /**
- * Paleta de colores oficial del sistema de diseño Stitch "Artisan Flame & Glass"
+ * Paleta de colores oficial "Artisan Flame & Glass"
  * para PizzeriaApp · Artisan Leña (Material Theme 3 Dark).
  *
  * Centraliza todos los tokens cromáticos para mantener consistencia visual

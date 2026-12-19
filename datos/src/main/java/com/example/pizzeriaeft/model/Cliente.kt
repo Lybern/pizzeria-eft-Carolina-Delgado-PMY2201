@@ -10,7 +10,7 @@ enum class CategoriaCliente(val etiqueta: String) {
 }
 
 /**
- * Preferencia de masa artesanal heredada del sistema de diseño Stitch de la pizzería.
+ * Preferencia de masa artesanal disponible en la pizzería.
  */
 enum class TipoMasaFavorita(val etiqueta: String, val detalle: String) {
     MASA_MADRE("Masa Madre", "Clásica 48h"),
@@ -38,7 +38,7 @@ class Cliente(
     val pedidosRealizados: Int = 0,
     val fechaRegistroEpochMs: Long = System.currentTimeMillis()
 ) {
-    /** Operadores de desestructuración posicional (Semana 3). */
+    /** Operadores de desestructuración posicional del cliente. */
     operator fun component1(): String = nombre
     operator fun component2(): String = correo
     operator fun component3(): String = telefono

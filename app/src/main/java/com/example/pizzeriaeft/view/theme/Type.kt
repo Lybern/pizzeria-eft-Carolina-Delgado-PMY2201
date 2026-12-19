@@ -8,7 +8,7 @@ import androidx.compose.ui.unit.sp
 
 /**
  * Escala tipográfica editorial para Material Theme 3, alineada con la jerarquía
- * del sistema de diseño Stitch (titulares potentes y cuerpo de alta legibilidad móvil).
+ * de la identidad "Artisan Flame & Glass" (titulares potentes y cuerpo de alta legibilidad móvil).
  */
 val PizzeriaTypography = Typography(
     displaySmall = TextStyle(

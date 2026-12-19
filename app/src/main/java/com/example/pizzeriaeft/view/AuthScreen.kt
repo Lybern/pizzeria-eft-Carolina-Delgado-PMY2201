@@ -77,7 +77,7 @@ import com.example.pizzeriaeft.viewmodel.AuthViewModel
 import com.example.pizzeriaeft.viewmodel.ModoAuth
 
 /**
- * Pantalla de acceso seguro con estética Stitch "Artisan Flame & Glass":
+ * Pantalla de acceso seguro con estética "Artisan Flame & Glass":
  * - Inicio de sesión para Personal Autorizado y Clientes.
  * - Registro de nuevos clientes con medidor de seguridad y elección de masa favorita.
  * - Recuperación completa de contraseña en 3 etapas con código OTP de 6 dígitos.
@@ -344,7 +344,7 @@ private fun FormularioLogin(
     }
 
     Text(
-        text = "Accesos rápidos de evaluación:",
+        text = "Accesos rápidos de prueba:",
         style = MaterialTheme.typography.labelSmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant
     )

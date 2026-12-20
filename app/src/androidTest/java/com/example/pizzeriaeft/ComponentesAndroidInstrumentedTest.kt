@@ -122,7 +122,7 @@ class ComponentesAndroidInstrumentedTest {
         receiver.onReceive(context, intentBroadcast)
 
         val estado = MonitorSistema.estado.value
-        assertTrue(estado.ultimoMensajeServicio.contains("PIZ777"))
-        assertTrue(estado.ultimoMensajeServicio.contains("En camino"))
+        assertTrue(estado.ultimoMensajeSistema.contains("PIZ777"))
+        assertTrue(estado.ultimoMensajeSistema.contains("En camino"))
     }
 }

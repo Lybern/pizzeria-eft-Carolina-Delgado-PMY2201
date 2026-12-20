@@ -69,7 +69,7 @@ import com.example.pizzeriaeft.util.clp
 import com.example.pizzeriaeft.view.components.AvisoEstadoAnimado
 import com.example.pizzeriaeft.view.components.DialogoConfirmacionEliminar
 import com.example.pizzeriaeft.view.components.IndicadorProgresoCard
-import com.example.pizzeriaeft.view.components.StitchPillBadge
+import com.example.pizzeriaeft.view.components.NapoliPillBadge
 import com.example.pizzeriaeft.view.components.aDrawableRes
 import com.example.pizzeriaeft.view.theme.EmberPrimary
 import com.example.pizzeriaeft.view.theme.ErrorLight
@@ -359,7 +359,7 @@ private fun VistaCatalogoPizzas(
                         Text(pizza.nombre, style = MaterialTheme.typography.titleMedium, color = WarmFlour)
                         Text("${pizza.categoria.etiqueta} · ${pizza.precioBase.clp()}", style = MaterialTheme.typography.labelMedium, color = EmberPrimary)
                         pizza.etiquetaPromocionEfectiva()?.let {
-                            StitchPillBadge(texto = it, colorTexto = GoldenAmber)
+                            NapoliPillBadge(texto = it, colorTexto = GoldenAmber)
                         }
                         Text(
                             text = pizza.ingredientes.joinToString(", "),
@@ -455,7 +455,7 @@ private fun VistaRepartidores(
                         Column(modifier = Modifier.weight(1f)) {
                             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                 Text(rep.nombre, style = MaterialTheme.typography.titleMedium, color = WarmFlour)
-                                StitchPillBadge(texto = rep.estado.etiqueta, colorTexto = colorEstado)
+                                NapoliPillBadge(texto = rep.estado.etiqueta, colorTexto = colorEstado)
                             }
                             Text("${rep.vehiculo} · ${rep.zona} (${rep.distanciaKm} km)", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             Text("Entregas completadas: ${rep.entregasCompletadas}", style = MaterialTheme.typography.labelSmall, color = WildBasilLight)

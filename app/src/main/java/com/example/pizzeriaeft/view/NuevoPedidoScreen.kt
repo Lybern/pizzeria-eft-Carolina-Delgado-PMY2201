@@ -79,7 +79,7 @@ import com.example.pizzeriaeft.model.TipoMasaFavorita
 import com.example.pizzeriaeft.util.clp
 import com.example.pizzeriaeft.view.components.AvisoEstadoAnimado
 import com.example.pizzeriaeft.view.components.IndicadorProgresoCard
-import com.example.pizzeriaeft.view.components.StitchPillBadge
+import com.example.pizzeriaeft.view.components.NapoliPillBadge
 import com.example.pizzeriaeft.view.components.aDrawableRes
 import com.example.pizzeriaeft.view.theme.EmberPrimary
 import com.example.pizzeriaeft.view.theme.ErrorLight
@@ -227,7 +227,7 @@ internal fun NuevoPedidoContent(
                         colors = CardDefaults.cardColors(containerColor = SurfaceHigh)
                     ) {
                         Column(modifier = Modifier.padding(14.dp)) {
-                            StitchPillBadge(texto = "NOTA RECIBIDA")
+                            NapoliPillBadge(texto = "NOTA RECIBIDA")
                             Spacer(modifier = Modifier.height(6.dp))
                             Text(
                                 text = "Nota precargada desde otra app: \"$textoExternoRecibido\"",

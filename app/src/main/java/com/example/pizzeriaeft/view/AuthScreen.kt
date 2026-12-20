@@ -60,7 +60,7 @@ import com.example.pizzeriaeft.model.TipoMasaFavorita
 import com.example.pizzeriaeft.util.NivelSeguridadContrasenia
 import com.example.pizzeriaeft.view.components.AvisoEstadoAnimado
 import com.example.pizzeriaeft.view.components.IndicadorProgresoCard
-import com.example.pizzeriaeft.view.components.StitchPillBadge
+import com.example.pizzeriaeft.view.components.NapoliPillBadge
 import com.example.pizzeriaeft.view.theme.EmberPrimary
 import com.example.pizzeriaeft.view.theme.ErrorLight
 import com.example.pizzeriaeft.view.theme.GoldenAmber
@@ -157,7 +157,7 @@ internal fun AuthScreenContent(
             .padding(horizontal = 20.dp, vertical = 18.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        StitchPillBadge(
+        NapoliPillBadge(
             texto = "HORNO DE LEÑA 480° · MASA MADRE 48H",
             fondo = GoldenAmber.copy(alpha = 0.14f),
             colorTexto = GoldenAmber
@@ -498,7 +498,7 @@ private fun PasoRecuperarCorreo(
     onSolicitarOtp: () -> Unit,
     onVolverLogin: () -> Unit
 ) {
-    StitchPillBadge(texto = "RECUPERACIÓN · PASO 1 DE 3", colorTexto = GoldenAmber)
+    NapoliPillBadge(texto = "RECUPERACIÓN · PASO 1 DE 3", colorTexto = GoldenAmber)
     Text("Restablecer Contraseña", style = MaterialTheme.typography.titleLarge, color = WarmFlour)
     Text(
         text = "Ingresa tu correo registrado. Emitiremos un código temporal de 6 dígitos mediante notificación segura.",
@@ -537,7 +537,7 @@ private fun PasoVerificarOtp(
     onReenviarOtp: () -> Unit,
     onVolverLogin: () -> Unit
 ) {
-    StitchPillBadge(texto = "RECUPERACIÓN · PASO 2 DE 3", colorTexto = GoldenAmber)
+    NapoliPillBadge(texto = "RECUPERACIÓN · PASO 2 DE 3", colorTexto = GoldenAmber)
     Text("Verificar Código", style = MaterialTheme.typography.titleLarge, color = WarmFlour)
     Text(
         text = "Ingresa los 6 dígitos enviados a ${estado.correoEnmascarado}.",
@@ -594,7 +594,7 @@ private fun PasoNuevaContrasenia(
     onRestablecerClave: () -> Unit,
     onVolverLogin: () -> Unit
 ) {
-    StitchPillBadge(texto = "RECUPERACIÓN · PASO 3 DE 3", colorTexto = WildBasilLight)
+    NapoliPillBadge(texto = "RECUPERACIÓN · PASO 3 DE 3", colorTexto = WildBasilLight)
     Text("Nueva Contraseña", style = MaterialTheme.typography.titleLarge, color = WarmFlour)
     OutlinedTextField(
         value = estado.contrasenia,

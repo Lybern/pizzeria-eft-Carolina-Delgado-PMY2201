@@ -62,7 +62,7 @@ import com.example.pizzeriaeft.view.components.AvisoEstadoAnimado
 import com.example.pizzeriaeft.view.components.BannerSistemaCard
 import com.example.pizzeriaeft.view.components.IndicadorProgresoCard
 import com.example.pizzeriaeft.view.components.PedidoExpandibleCard
-import com.example.pizzeriaeft.view.components.StitchPillBadge
+import com.example.pizzeriaeft.view.components.NapoliPillBadge
 import com.example.pizzeriaeft.view.theme.EmberPrimary
 import com.example.pizzeriaeft.view.theme.GoldenAmber
 import com.example.pizzeriaeft.view.theme.HairlineGlass
@@ -223,7 +223,7 @@ internal fun SeguimientoPedidosContent(
                         colors = CardDefaults.cardColors(containerColor = SurfaceHigh)
                     ) {
                         Column(modifier = Modifier.padding(14.dp)) {
-                            StitchPillBadge(texto = "ENLACE DIRECTO")
+                            NapoliPillBadge(texto = "ENLACE DIRECTO")
                             Spacer(modifier = Modifier.height(6.dp))
                             Text(
                                 text = estado.codigoDestacado?.let { "Mostrando el pedido #$it" } ?: "Pedido localizado",
@@ -273,7 +273,7 @@ internal fun SeguimientoPedidosContent(
                                 )
                             }
                             cantidadProvider?.let { total ->
-                                StitchPillBadge(
+                                NapoliPillBadge(
                                     texto = "$total filas",
                                     colorTexto = WildBasilLight
                                 )

@@ -62,7 +62,7 @@ import com.example.pizzeriaeft.repository.OrdenCliente
 import com.example.pizzeriaeft.view.components.AvisoEstadoAnimado
 import com.example.pizzeriaeft.view.components.DialogoConfirmacionEliminar
 import com.example.pizzeriaeft.view.components.IndicadorProgresoCard
-import com.example.pizzeriaeft.view.components.StitchPillBadge
+import com.example.pizzeriaeft.view.components.NapoliPillBadge
 import com.example.pizzeriaeft.view.theme.EmberPrimary
 import com.example.pizzeriaeft.view.theme.ErrorLight
 import com.example.pizzeriaeft.view.theme.GoldenAmber
@@ -318,7 +318,7 @@ fun ClientesScreen(
                             Column(modifier = Modifier.weight(1f)) {
                                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                     Text(nombre, style = MaterialTheme.typography.titleMedium, color = WarmFlour)
-                                    StitchPillBadge(
+                                    NapoliPillBadge(
                                         texto = cli.categoria.etiqueta,
                                         colorTexto = when (cli.categoria) {
                                             CategoriaCliente.VIP -> GoldenAmber

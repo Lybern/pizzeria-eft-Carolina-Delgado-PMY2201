@@ -59,7 +59,7 @@ import com.example.pizzeriaeft.util.clp
 import com.example.pizzeriaeft.view.components.AvisoEstadoAnimado
 import com.example.pizzeriaeft.view.components.IndicadorProgresoCard
 import com.example.pizzeriaeft.view.components.PedidoExpandibleCard
-import com.example.pizzeriaeft.view.components.StitchPillBadge
+import com.example.pizzeriaeft.view.components.NapoliPillBadge
 import com.example.pizzeriaeft.view.components.aDrawableRes
 import com.example.pizzeriaeft.view.theme.EmberPrimary
 import com.example.pizzeriaeft.view.theme.GoldenAmber
@@ -263,8 +263,8 @@ private fun HeroPizzaCard(
                     modifier = Modifier.fillMaxWidth().padding(12.dp),
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    StitchPillBadge(texto = pizza.insignia, fondo = Color(0xCC211F1E), colorTexto = GoldenAmber)
-                    StitchPillBadge(texto = "★ ${pizza.calificacion}", fondo = Color(0xCC211F1E), colorTexto = WildBasilLight)
+                    NapoliPillBadge(texto = pizza.insignia, fondo = Color(0xCC211F1E), colorTexto = GoldenAmber)
+                    NapoliPillBadge(texto = "★ ${pizza.calificacion}", fondo = Color(0xCC211F1E), colorTexto = WildBasilLight)
                 }
             }
             Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -340,7 +340,7 @@ private fun PizzaEditorialCard(
                         Brush.verticalGradient(listOf(Color(0x44000000), Color(0xCC211F1E)))
                     )
                 )
-                StitchPillBadge(
+                NapoliPillBadge(
                     texto = pizza.etiquetaPromocionEfectiva() ?: pizza.insignia,
                     fondo = Color(0xCC211F1E),
                     colorTexto = GoldenAmber,
@@ -464,7 +464,7 @@ fun ClienteAlertasScreen(
             ) {
                 Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                        StitchPillBadge(texto = notif.tipo.etiqueta, colorTexto = if (notif.leida) WildBasilLight else GoldenAmber)
+                        NapoliPillBadge(texto = notif.tipo.etiqueta, colorTexto = if (notif.leida) WildBasilLight else GoldenAmber)
                         Text(FormatoFecha.hora(notif.timestampEpochMs), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     Text(notif.titulo, style = MaterialTheme.typography.titleSmall, color = WarmFlour)
@@ -506,7 +506,7 @@ fun ClientePerfilScreen(
                 colors = CardDefaults.cardColors(containerColor = SurfaceContainer)
             ) {
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    StitchPillBadge(texto = "PERFIL CLIENTE · ${cliente?.categoria?.etiqueta ?: "ACTIVO"}", colorTexto = GoldenAmber)
+                    NapoliPillBadge(texto = "PERFIL CLIENTE · ${cliente?.categoria?.etiqueta ?: "ACTIVO"}", colorTexto = GoldenAmber)
                     Text(cuenta.correo, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     AvisoEstadoAnimado(mensaje = uiState.mensajeEstado, esError = uiState.esError, onCerrar = clientesViewModel::limpiarMensaje)
 

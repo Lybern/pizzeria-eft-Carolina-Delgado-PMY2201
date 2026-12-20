@@ -50,7 +50,7 @@ import com.example.pizzeriaeft.view.components.AnimacionHornoLottie
 import com.example.pizzeriaeft.view.components.AvisoEstadoAnimado
 import com.example.pizzeriaeft.view.components.BannerSistemaCard
 import com.example.pizzeriaeft.view.components.IndicadorProgresoCard
-import com.example.pizzeriaeft.view.components.StitchPillBadge
+import com.example.pizzeriaeft.view.components.NapoliPillBadge
 import com.example.pizzeriaeft.view.theme.EmberPrimary
 import com.example.pizzeriaeft.view.theme.ErrorLight
 import com.example.pizzeriaeft.view.theme.ErrorSoftSurface
@@ -111,7 +111,7 @@ fun AdminDashboardScreen(
                         AnimacionHornoLottie(modifier = Modifier.size(72.dp))
                         Spacer(modifier = Modifier.width(12.dp))
                         Column(modifier = Modifier.weight(1f)) {
-                            StitchPillBadge(texto = "PANEL DEL LOCAL", colorTexto = GoldenAmber)
+                            NapoliPillBadge(texto = "PANEL DEL LOCAL", colorTexto = GoldenAmber)
                             Spacer(modifier = Modifier.height(6.dp))
                             Text("Hola, ${nombreOperador.substringBefore(" ")}", style = MaterialTheme.typography.headlineSmall, color = WarmFlour)
                             Text(

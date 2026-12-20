@@ -124,7 +124,7 @@ fun PedidoExpandibleCard(
                             style = MaterialTheme.typography.titleMedium,
                             color = WarmFlour
                         )
-                        StitchPillBadge(
+                        NapoliPillBadge(
                             texto = pedido.estado.etiqueta,
                             fondo = fondoEstado,
                             colorTexto = textoEstado

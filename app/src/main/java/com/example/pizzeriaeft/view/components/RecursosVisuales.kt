@@ -70,7 +70,7 @@ fun AnimacionHornoLottie(
  * Insignia tipo cápsula del sistema visual "Artisan Flame & Glass".
  */
 @Composable
-fun StitchPillBadge(
+fun NapoliPillBadge(
     texto: String,
     fondo: Color = SurfaceHighest,
     colorTexto: Color = GoldenAmber,

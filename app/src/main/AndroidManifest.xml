@@ -6,13 +6,13 @@
         android:name="com.example.pizzeriaeft.permission.READ_PEDIDOS"
         android:description="@string/perm_read_pedidos_desc"
         android:label="@string/perm_read_pedidos_label"
-        android:protectionLevel="normal" />
+        android:protectionLevel="signature" />
 
     <permission
         android:name="com.example.pizzeriaeft.permission.WRITE_PEDIDOS"
         android:description="@string/perm_write_pedidos_desc"
         android:label="@string/perm_write_pedidos_label"
-        android:protectionLevel="normal" />
+        android:protectionLevel="signature" />
 
     <uses-permission android:name="com.example.pizzeriaeft.permission.READ_PEDIDOS" />
     <uses-permission android:name="com.example.pizzeriaeft.permission.WRITE_PEDIDOS" />

@@ -57,8 +57,8 @@ PizzeriaEFT/
 | **Intents Explícitos** | `IntentExtras` | Paso tipado de cliente, pizza, filtro de estado y código de pedido entre Activities. |
 | **Intents Implícitos** | `ACTION_SEND`, `ACTION_VIEW`, `ACTION_DIAL` | Recepción de notas externas (`text/plain`) en `NuevoPedidoActivity`, deep link `pizzeria://pedido/{codigo}` en `SeguimientoPedidosActivity`, exportación de comprobantes y marcador telefónico. |
 | **Service** | `PedidoNotificacionService` (`dataSync`) | Emite notificaciones automáticas de pedidos, programa un recordatorio automático cuando un pedido pasa a *En camino*, envía promociones y códigos OTP, y sincroniza pedidos en SQLite sin bloquear la UI. |
-| **BroadcastReceiver** | `SistemaEventosReceiver` + `MonitorSistema` | Registro dinámico en `onStart`/`onStop` (`RECEIVER_NOT_EXPORTED`) que reacciona a conectividad Wi-Fi, modo avión, batería baja y confirmaciones internas de pedido. |
-| **ContentProvider + SQLite** | `PedidosContentProvider`, `PedidosContract`, `PedidosDatabaseHelper` | Expone `content://com.example.pizzeriaeft.provider/pedidos` con operaciones CRUD, tipos MIME y permisos personalizados `READ_PEDIDOS` y `WRITE_PEDIDOS`. |
+| **BroadcastReceiver + NetworkCallback** | `SistemaEventosReceiver`, `PizzeriaApplication` + `MonitorSistema` | Registrados a nivel de `Application` (`RECEIVER_NOT_EXPORTED` + `ConnectivityManager.NetworkCallback`) para reaccionar a conectividad Wi-Fi, modo avión, batería baja y confirmaciones internas incluso en segundo plano. |
+| **ContentProvider + SQLite** | `PedidosContentProvider`, `PedidosContract`, `PedidosDatabaseHelper` | Expone `content://com.example.pizzeriaeft.provider/pedidos` con operaciones CRUD, tipos MIME y permisos personalizados `READ_PEDIDOS` y `WRITE_PEDIDOS` con `protectionLevel="signature"`. |
 
 ---
 
@@ -109,12 +109,14 @@ Distribución de la suite:
 
 > **Nota para Windows:** si el proyecto se clona en una ruta con caracteres acentuados (por ejemplo `móviles`), el worker JUnit de JDK en Windows puede requerir clonar en una ruta ASCII simple (ej. `C:\dev\PizzeriaEFT`) o redirigir `buildDirectory` mediante un script Gradle.
 
-### 3. Ejecutar Pruebas Instrumentadas (4 tests)
+### 3. Ejecutar Pruebas Instrumentadas (8 tests)
 Con un emulador o dispositivo Android 12+ conectado:
 ```bash
 ./gradlew :app:connectedDebugAndroidTest
 ```
-Valida `PedidosContentProvider` (CRUD y tipos MIME), la resolución de `ACTION_SEND` (`NuevoPedidoActivity`) y `ACTION_VIEW pizzeria://pedido/PIZ101` (`SeguimientoPedidosActivity`), y `SistemaEventosReceiver`.
+Valida:
+- `ComponentesAndroidInstrumentedTest` (**6 tests**): `PedidosContentProvider` (CRUD y tipos MIME), `ACTION_SEND`, `ACTION_VIEW pizzeria://pedido/PIZ101`, `SistemaEventosReceiver` (invocación directa + broadcast real capturado desde `Application`) y ejecución en segundo plano de `PedidoNotificacionService`.
+- `InterfazComposeInstrumentedTest` (**2 tests** con `createComposeRule`): validación en tiempo real de `AuthScreen` y despliegue/interacción de `PedidoExpandibleCard`.
 
 ---
 

@@ -24,7 +24,6 @@ import androidx.core.content.ContextCompat
 import com.example.pizzeriaeft.intent.IntentExtras
 import com.example.pizzeriaeft.model.RolUsuario
 import com.example.pizzeriaeft.receiver.MonitorSistema
-import com.example.pizzeriaeft.receiver.SistemaEventosReceiver
 import com.example.pizzeriaeft.service.PedidoNotificacionService
 import com.example.pizzeriaeft.view.AdminMainScreen
 import com.example.pizzeriaeft.view.AuthScreen
@@ -39,8 +38,8 @@ import com.example.pizzeriaeft.viewmodel.AuthViewModel
  * Responsabilidades:
  * 1. Gestionar el ciclo de vida completo con trazas explícitas (`TAG = "CicloVida"`).
  * 2. Solicitar en tiempo de ejecución el permiso `POST_NOTIFICATIONS` en Android 13+ (API 33+).
- * 3. Registrar dinámicamente [SistemaEventosReceiver] en `onStart` y liberarlo en `onStop`
- *    usando `ContextCompat.RECEIVER_NOT_EXPORTED` (sin fugas de memoria).
+ * 3. Refrescar el estado inicial de conectividad en `onStart` (mientras [PizzeriaApplication]
+ *    mantiene activos el `BroadcastReceiver` y el `NetworkCallback` incluso en segundo plano).
  * 4. Enrutar reactivamente entre [AuthScreen], [AdminMainScreen] y [ClienteMainScreen]
  *    mediante `Crossfade` según `authViewModel.sesionActiva`.
  * 5. Coordinar Intents explícitos hacia [NuevoPedidoActivity] y [SeguimientoPedidosActivity],
@@ -52,9 +51,6 @@ class MainActivity : ComponentActivity() {
         get() = application as PizzeriaApplication
 
     private val authViewModel: AuthViewModel by viewModels { app.viewModelFactory }
-
-    private val sistemaReceiver = SistemaEventosReceiver()
-    private var receiverRegistrado = false
 
     private val solicitarPermisoNotificaciones = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
@@ -170,15 +166,6 @@ class MainActivity : ComponentActivity() {
         super.onStart()
         Log.d(TAG_CICLO, "MainActivity -> onStart")
         MonitorSistema.actualizarEstadoInicial(this)
-        if (!receiverRegistrado) {
-            ContextCompat.registerReceiver(
-                this,
-                sistemaReceiver,
-                SistemaEventosReceiver.crearIntentFilter(),
-                ContextCompat.RECEIVER_NOT_EXPORTED
-            )
-            receiverRegistrado = true
-        }
     }
 
     override fun onResume() {
@@ -194,10 +181,6 @@ class MainActivity : ComponentActivity() {
     override fun onStop() {
         super.onStop()
         Log.d(TAG_CICLO, "MainActivity -> onStop")
-        if (receiverRegistrado) {
-            runCatching { unregisterReceiver(sistemaReceiver) }
-            receiverRegistrado = false
-        }
     }
 
     override fun onRestart() {

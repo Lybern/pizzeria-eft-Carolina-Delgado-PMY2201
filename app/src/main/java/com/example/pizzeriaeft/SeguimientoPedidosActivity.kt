@@ -13,11 +13,9 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.core.content.ContextCompat
 import com.example.pizzeriaeft.intent.IntentExtras
 import com.example.pizzeriaeft.model.RolUsuario
 import com.example.pizzeriaeft.receiver.MonitorSistema
-import com.example.pizzeriaeft.receiver.SistemaEventosReceiver
 import com.example.pizzeriaeft.service.PedidoNotificacionService
 import com.example.pizzeriaeft.view.SeguimientoPedidosScreen
 import com.example.pizzeriaeft.view.theme.PizzeriaEftTheme
@@ -38,8 +36,6 @@ class SeguimientoPedidosActivity : ComponentActivity() {
 
     private val pedidosViewModel: PedidosViewModel by viewModels { app.viewModelFactory }
 
-    private val sistemaReceiver = SistemaEventosReceiver()
-    private var receiverRegistrado = false
     private var origenEnlace by mutableStateOf<String?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -124,15 +120,6 @@ class SeguimientoPedidosActivity : ComponentActivity() {
         super.onStart()
         Log.d(TAG_CICLO, "SeguimientoPedidosActivity -> onStart")
         MonitorSistema.actualizarEstadoInicial(this)
-        if (!receiverRegistrado) {
-            ContextCompat.registerReceiver(
-                this,
-                sistemaReceiver,
-                SistemaEventosReceiver.crearIntentFilter(),
-                ContextCompat.RECEIVER_NOT_EXPORTED
-            )
-            receiverRegistrado = true
-        }
     }
 
     override fun onResume() {
@@ -148,10 +135,6 @@ class SeguimientoPedidosActivity : ComponentActivity() {
     override fun onStop() {
         super.onStop()
         Log.d(TAG_CICLO, "SeguimientoPedidosActivity -> onStop")
-        if (receiverRegistrado) {
-            runCatching { unregisterReceiver(sistemaReceiver) }
-            receiverRegistrado = false
-        }
     }
 
     override fun onRestart() {

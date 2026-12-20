@@ -11,6 +11,7 @@ import com.example.pizzeriaeft.intent.IntentExtras
 import com.example.pizzeriaeft.provider.PedidosContract
 import com.example.pizzeriaeft.receiver.MonitorSistema
 import com.example.pizzeriaeft.receiver.SistemaEventosReceiver
+import com.example.pizzeriaeft.service.PedidoNotificacionService
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
@@ -18,12 +19,13 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * Pruebas instrumentadas Android para verificar la integración real de los componentes
+ * Pruebas instrumentadas Android para verificar la integración real de todos los componentes
  * nativos declarados en `AndroidManifest.xml`:
- * - [com.example.pizzeriaeft.provider.PedidosContentProvider] (CRUD SQLite + tipos MIME).
+ * - [com.example.pizzeriaeft.provider.PedidosContentProvider] (CRUD SQLite + tipos MIME + permisos `signature`).
  * - Intent Filters de [NuevoPedidoActivity] (`ACTION_SEND text/plain`) y
  *   [SeguimientoPedidosActivity] (`ACTION_VIEW pizzeria://pedido/{codigo}`).
- * - [SistemaEventosReceiver] y actualización reactiva de [MonitorSistema].
+ * - [SistemaEventosReceiver] registrado en [PizzeriaApplication] recibiendo un broadcast real.
+ * - [PedidoNotificacionService] ejecutándose en segundo plano y sincronizando con SQLite.
  */
 @RunWith(AndroidJUnit4::class)
 class ComponentesAndroidInstrumentedTest {
@@ -124,5 +126,49 @@ class ComponentesAndroidInstrumentedTest {
         val estado = MonitorSistema.estado.value
         assertTrue(estado.ultimoMensajeSistema.contains("PIZ777"))
         assertTrue(estado.ultimoMensajeSistema.contains("En camino"))
+    }
+
+    @Test
+    fun broadcastReal_esCapturadoPorReceiverRegistradoEnApplication() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val intentBroadcast = Intent(IntentExtras.ACCION_BROADCAST_PEDIDO_ACTUALIZADO).apply {
+            setPackage(context.packageName)
+            putExtra(IntentExtras.EXTRA_PEDIDO_CODIGO, "PIZ888")
+            putExtra(IntentExtras.EXTRA_PEDIDO_ESTADO, "Entregado")
+        }
+        context.sendBroadcast(intentBroadcast)
+
+        val recibido = esperarCondicion(timeoutMs = 3_000L) {
+            val msg = MonitorSistema.estado.value.ultimoMensajeSistema
+            msg.contains("PIZ888") && msg.contains("Entregado")
+        }
+        assertTrue("El BroadcastReceiver registrado en Application debe capturar el broadcast", recibido)
+    }
+
+    @Test
+    fun pedidoNotificacionService_sincronizaPedidosYActualizaMonitor() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        PedidoNotificacionService.iniciarSincronizacion(
+            context = context,
+            origen = "PruebaService"
+        )
+
+        val completado = esperarCondicion(timeoutMs = 5_000L) {
+            val estado = MonitorSistema.estado.value
+            !estado.servicioEnEjecucion && estado.ultimoMensajeServicio.contains("PruebaService")
+        }
+        assertTrue(
+            "PedidoNotificacionService debe completar la sincronización en segundo plano",
+            completado
+        )
+    }
+
+    private fun esperarCondicion(timeoutMs: Long, condicion: () -> Boolean): Boolean {
+        val limite = System.currentTimeMillis() + timeoutMs
+        while (System.currentTimeMillis() < limite) {
+            if (condicion()) return true
+            Thread.sleep(120L)
+        }
+        return condicion()
     }
 }

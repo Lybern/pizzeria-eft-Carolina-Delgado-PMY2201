@@ -1,4 +1,4 @@
-# PizzeriaApp · Artisan Leña
+# Napoli Brava — Pizzería Artesanal
 
 Aplicación móvil nativa para **Android** desarrollada en **Kotlin**, **Jetpack Compose** y **Material Theme 3** orientada a la gestión integral de una pizzería artesanal al horno a leña.
 
@@ -45,7 +45,7 @@ PizzeriaEFT/
 ### Principios Aplicados
 - **MVVM unidireccional:** cada pantalla observa un único `StateFlow` de estado inmutable y delega acciones a ViewModels especializados (`AuthViewModel`, `DashboardViewModel`, `ClientesViewModel`, `CatalogoLogisticaViewModel`, `PedidosViewModel`).
 - **SOLID (SRP, ISP, DIP):** los ViewModels dependen de interfaces de repositorio (`AuthRepository`, `ClienteRepository`, `CatalogoRepository`, `RepartidorRepository`, `PedidoRepository`, `NotificacionRepository`), permitiendo inyectar implementaciones *Fake* aisladas en las pruebas unitarias.
-- **Diseño visual "Artisan Flame & Glass":** tema oscuro Material 3 centralizado en `Color.kt`, `Type.kt` y `Theme.kt`, listas optimizadas con `LazyColumn(key = { it.id })`, `@Preview` en pantallas y componentes, y animaciones fluidas (`Crossfade`, `fadeIn`/`fadeOut`, `AnimatedVisibility`, `animateFloatAsState`, Lottie).
+- **Diseño visual "Napoli Brava":** tema oscuro cálido Material 3 centralizado en `Color.kt`, `Type.kt` y `Theme.kt`, listas optimizadas con `LazyColumn(key = { it.id })`, `@Preview` en pantallas y componentes, y animaciones fluidas (`Crossfade`, `fadeIn`/`fadeOut`, `AnimatedVisibility`, `animateFloatAsState`, Lottie).
 
 ---
 

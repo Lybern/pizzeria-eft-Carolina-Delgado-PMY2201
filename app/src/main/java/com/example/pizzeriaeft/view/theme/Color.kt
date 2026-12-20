@@ -4,7 +4,7 @@ import androidx.compose.ui.graphics.Color
 
 /**
  * Paleta de colores oficial "Artisan Flame & Glass"
- * para PizzeriaApp · Artisan Leña (Material Theme 3 Dark).
+ * para Napoli Brava (Material Theme 3 Dark).
  *
  * Centraliza todos los tokens cromáticos para mantener consistencia visual
  * en todas las pantallas sin valores hexadecimales dispersos en los Composables.

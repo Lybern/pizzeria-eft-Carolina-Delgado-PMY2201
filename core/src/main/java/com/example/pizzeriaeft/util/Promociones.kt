@@ -44,7 +44,7 @@ object Promociones {
         pedidosPreviosCliente >= 2 ->
             "¡Beneficio Cliente Frecuente! Tienes 15% DCTO de temporada + prioridad Express en tu próximo pedido."
         estaEnTemporada(fecha) ->
-            "Semana Artisan Leña activa (${descripcionVigencia()}): $DESCUENTO_TEMPORADA_PORCENTAJE% DCTO automático en todos tus pedidos."
+            "Semana Napoli Brava activa (${descripcionVigencia()}): $DESCUENTO_TEMPORADA_PORCENTAJE% DCTO automático en todos tus pedidos."
         else -> null
     }
 }

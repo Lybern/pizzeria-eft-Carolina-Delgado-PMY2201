@@ -45,7 +45,7 @@ class NuevoPedidoActivity : ComponentActivity() {
         procesarIntentEntrante(intent)
 
         val actorActual = app.container.authRepository.sesionActiva.value?.cuenta?.nombre
-            ?: "Personal PizzeriaApp"
+            ?: "Equipo Napoli Brava"
 
         setContent {
             PizzeriaEftTheme {

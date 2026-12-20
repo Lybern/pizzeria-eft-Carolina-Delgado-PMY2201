@@ -423,7 +423,7 @@ class FakeNotificacionRepository(private val emitirPromo: Boolean = true) : Noti
         if (!emitirPromo) return null
         return registrar(
             destinatarioCorreo = cliente?.correo,
-            titulo = "Promoción Artisan 15% DCTO",
+            titulo = "Promoción Napoli Brava 15% DCTO",
             mensaje = "Descuento automático de temporada en todas las pizzas a la leña.",
             tipo = TipoNotificacion.PROMOCION
         )

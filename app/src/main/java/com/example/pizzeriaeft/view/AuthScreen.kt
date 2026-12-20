@@ -175,7 +175,7 @@ internal fun AuthScreenContent(
         ) {
             Image(
                 painter = painterResource(id = R.drawable.pizza_margherita),
-                contentDescription = "Pizza Napolitana Artisan Leña",
+                contentDescription = "Pizza Napolitana Napoli Brava",
                 modifier = Modifier
                     .size(86.dp)
                     .clip(CircleShape)
@@ -185,9 +185,9 @@ internal fun AuthScreenContent(
         }
 
         Spacer(modifier = Modifier.height(8.dp))
-        Text("PizzeriaApp · Artisan Leña", style = MaterialTheme.typography.headlineMedium, color = WarmFlour)
+        Text("Napoli Brava", style = MaterialTheme.typography.headlineMedium, color = WarmFlour)
         Text(
-            text = "Bienvenidos a la mejor pizzería de la ciudad",
+            text = "Auténtica pizza napolitana al horno a leña",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center
@@ -290,9 +290,9 @@ private fun FormularioLogin(
     onIrRecuperar: () -> Unit,
     onIrRegistro: () -> Unit
 ) {
-    Text("Iniciar Sesión Segura", style = MaterialTheme.typography.titleLarge, color = WarmFlour)
+    Text("Iniciar Sesión", style = MaterialTheme.typography.titleLarge, color = WarmFlour)
     Text(
-        text = "Acceso diferenciado para Personal Autorizado y Clientes con cifrado SHA-256 + salt.",
+        text = "Ingresa con tu cuenta para gestionar pedidos o disfrutar nuestro menú.",
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant
     )
@@ -330,7 +330,7 @@ private fun FormularioLogin(
         shape = RoundedCornerShape(12.dp),
         colors = ButtonDefaults.buttonColors(containerColor = EmberPrimary)
     ) {
-        Text("Ingresar a la Plataforma →", style = MaterialTheme.typography.labelLarge)
+        Text("Ingresar", style = MaterialTheme.typography.labelLarge)
     }
 
     Row(
@@ -346,7 +346,7 @@ private fun FormularioLogin(
     }
 
     Text(
-        text = "Accesos rápidos de prueba:",
+        text = "Acceso rápido:",
         style = MaterialTheme.typography.labelSmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant
     )
@@ -358,7 +358,7 @@ private fun FormularioLogin(
             Text("Personal", style = MaterialTheme.typography.labelMedium)
         }
         OutlinedButton(onClick = onDemoCliente, modifier = Modifier.weight(1f), shape = RoundedCornerShape(10.dp)) {
-            Text("Cliente VIP", style = MaterialTheme.typography.labelMedium)
+            Text("Cliente", style = MaterialTheme.typography.labelMedium)
         }
     }
 }
@@ -538,7 +538,7 @@ private fun PasoVerificarOtp(
     onVolverLogin: () -> Unit
 ) {
     StitchPillBadge(texto = "RECUPERACIÓN · PASO 2 DE 3", colorTexto = GoldenAmber)
-    Text("Verificar Código OTP", style = MaterialTheme.typography.titleLarge, color = WarmFlour)
+    Text("Verificar Código", style = MaterialTheme.typography.titleLarge, color = WarmFlour)
     Text(
         text = "Ingresa los 6 dígitos enviados a ${estado.correoEnmascarado}.",
         style = MaterialTheme.typography.bodySmall,
@@ -552,7 +552,7 @@ private fun PasoVerificarOtp(
             modifier = Modifier.fillMaxWidth()
         ) {
             Text(
-                text = "Código temporal emitido (notificación Android): $otp",
+                text = "Código de verificación recibido: $otp",
                 style = MaterialTheme.typography.labelMedium,
                 color = WildBasilLight,
                 modifier = Modifier.padding(10.dp)

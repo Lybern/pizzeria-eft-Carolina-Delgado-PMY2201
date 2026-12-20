@@ -132,7 +132,7 @@ object CatalogoRepositoryLocal : CatalogoRepository {
             ingredientes = ingLimpios,
             categoria = categoria,
             imagenKey = imagenKey,
-            insignia = insignia.trim().ifBlank { if (descuentoSeguro > 0) "OFERTA -$descuentoSeguro%" else "ARTISAN" },
+            insignia = insignia.trim().ifBlank { if (descuentoSeguro > 0) "OFERTA -$descuentoSeguro%" else "DE LA CASA" },
             descuentoEspecialPorcentaje = descuentoSeguro,
             etiquetaPromocion = if (descuentoSeguro > 0) "Oferta Especial -$descuentoSeguro%" else null
         )
@@ -363,7 +363,7 @@ object CatalogoRepositoryLocal : CatalogoRepository {
         ),
         ComboFamiliar(
             id = 6,
-            nombre = "Combo Familiar Artisan Leña",
+            nombre = "Combo Familiar Napoli Brava",
             subtitulo = "2 Pizzas Medianas + Focaccia Romero + Bebida",
             descripcion = "Ideal para compartir: Margherita di Bufala + Diavola Rustica con focaccia recién horneada al romero y bebida 1.5L.",
             precioBase = 23_990,

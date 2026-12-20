@@ -1,9 +1,9 @@
 <resources>
-    <string name="app_name">PizzeriaApp · Artisan Leña</string>
+    <string name="app_name">Napoli Brava</string>
     <string name="titulo_nuevo_pedido">Nuevo Pedido · Personalizador</string>
     <string name="titulo_seguimiento_pedidos">Seguimiento y Repartidores</string>
-    <string name="perm_read_pedidos_label">Leer pedidos de PizzeriaApp</string>
-    <string name="perm_read_pedidos_desc">Permite consultar pedidos registrados en PizzeriaApp mediante ContentProvider.</string>
-    <string name="perm_write_pedidos_label">Escribir pedidos de PizzeriaApp</string>
-    <string name="perm_write_pedidos_desc">Permite insertar, actualizar o eliminar pedidos en PizzeriaApp mediante ContentProvider.</string>
+    <string name="perm_read_pedidos_label">Leer pedidos de Napoli Brava</string>
+    <string name="perm_read_pedidos_desc">Permite consultar pedidos registrados en Napoli Brava.</string>
+    <string name="perm_write_pedidos_label">Escribir pedidos de Napoli Brava</string>
+    <string name="perm_write_pedidos_desc">Permite gestionar pedidos registrados en Napoli Brava.</string>
 </resources>

@@ -1,7 +1,7 @@
 package com.example.pizzeriaeft.model
 
 /**
- * Roles autorizados dentro de PizzeriaApp · Artisan Leña.
+ * Roles autorizados dentro de Napoli Brava.
  *
  * - [PERSONAL]: Acceso completo a gestión operativa (pedidos, clientes, catálogo,
  *   repartidores, inventario y envío de promociones).

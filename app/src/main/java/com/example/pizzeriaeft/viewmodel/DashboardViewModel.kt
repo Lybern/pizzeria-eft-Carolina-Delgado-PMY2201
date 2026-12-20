@@ -120,7 +120,7 @@ class DashboardViewModel(
     internal suspend fun ejecutarEmisionPromocion(
         onPublicada: (titulo: String, mensaje: String) -> Unit = { _, _ -> }
     ): NotificacionApp? {
-        _estadoUi.update { it.copy(cargando = true, mensajeCarga = "Evaluando condiciones promocionales...", mensajeEstado = "", esError = false) }
+        _estadoUi.update { it.copy(cargando = true, mensajeCarga = "Preparando promoción vigente...", mensajeEstado = "", esError = false) }
         return try {
             if (demoraSimuladaMs > 0) delay(demoraSimuladaMs)
             val notif = notificacionRepository.emitirPromocionAutomatica(cliente = null)

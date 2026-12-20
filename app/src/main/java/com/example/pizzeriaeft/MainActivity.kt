@@ -34,7 +34,7 @@ import com.example.pizzeriaeft.view.theme.PizzeriaEftTheme
 import com.example.pizzeriaeft.viewmodel.AuthViewModel
 
 /**
- * Activity principal (`LAUNCHER`) de **PizzeriaApp · Artisan Leña**.
+ * Activity principal (`LAUNCHER`) de **Napoli Brava**.
  *
  * Responsabilidades:
  * 1. Gestionar el ciclo de vida completo con trazas explícitas (`TAG = "CicloVida"`).
@@ -150,7 +150,7 @@ class MainActivity : ComponentActivity() {
                                 onCompartirPedido = { pedido ->
                                     IntentExtras.compartirTexto(
                                         context = this@MainActivity,
-                                        asunto = "Mi Pedido #${pedido.codigoCorto} · Artisan Leña",
+                                        asunto = "Mi Pedido #${pedido.codigoCorto} · Napoli Brava",
                                         contenido = pedido.resumenParaCompartir()
                                     )
                                 },

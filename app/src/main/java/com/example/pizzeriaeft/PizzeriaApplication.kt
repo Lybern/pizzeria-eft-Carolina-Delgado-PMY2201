@@ -12,7 +12,7 @@ import com.example.pizzeriaeft.repository.PedidoRepositoryLocal
 import com.example.pizzeriaeft.service.PedidoNotificacionService
 
 /**
- * Punto de inicialización global de PizzeriaApp · Artisan Leña.
+ * Punto de inicialización global de Napoli Brava.
  *
  * Responsabilidades:
  * 1. Construir el contenedor de dependencias [AppContainer] y [viewModelFactory] (DIP).

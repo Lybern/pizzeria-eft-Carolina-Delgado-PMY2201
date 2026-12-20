@@ -91,7 +91,7 @@ class PedidoNotificacionService : Service() {
 
                 val titulo = "Pedido #$codigo · $estado"
                 val detalle = buildString {
-                    append("Hola $cliente, tu pedido de Artisan Leña ahora está: $estado.")
+                    append("Hola $cliente, tu pedido de Napoli Brava ahora está: $estado.")
                     if (repartidor.isNotBlank()) append(" Repartidor: $repartidor.")
                     if (total.isNotBlank()) append(" Total: $total.")
                 }
@@ -156,7 +156,7 @@ class PedidoNotificacionService : Service() {
 
     private fun procesarNotificacionPromocion(intent: Intent?, startId: Int) {
         val titulo = intent?.getStringExtra(IntentExtras.EXTRA_PROMO_TITULO)
-            ?: "Promoción Artisan Leña"
+            ?: "Promoción Napoli Brava"
         val mensaje = intent?.getStringExtra(IntentExtras.EXTRA_PROMO_MENSAJE)
             ?: "15% DCTO automático en pizzas a la leña durante la temporada vigente."
 
@@ -219,8 +219,8 @@ class PedidoNotificacionService : Service() {
     private fun procesarSincronizacion(intent: Intent?, startId: Int) {
         val origen = intent?.getStringExtra(IntentExtras.EXTRA_ORIGEN_SYNC) ?: "Manual"
         promoverAForegroundSeguro(
-            titulo = "Sincronizando pedidos Artisan Leña",
-            contenido = "Origen: $origen · Actualizando SQLite..."
+            titulo = "Sincronizando pedidos Napoli Brava",
+            contenido = "Actualizando pedidos..."
         )
         serviceScope.launch {
             try {
@@ -233,11 +233,11 @@ class PedidoNotificacionService : Service() {
                 PedidosDatabaseHelper(applicationContext).sincronizarDesdeLista(pedidosActuales)
                 contentResolver.notifyChange(PedidosContract.CONTENT_URI, null)
 
-                val resumen = "Sincronización completada ($origen): ${pedidosActuales.size} pedido(s) en SQLite."
+                val resumen = "Sincronización completada ($origen): ${pedidosActuales.size} pedido(s) actualizados."
                 publicarNotificacion(
                     channelId = CHANNEL_PROMOS_ID,
                     notificationId = NOTIF_ID_SYNC,
-                    titulo = "PizzeriaApp sincronizada",
+                    titulo = "Napoli Brava sincronizada",
                     contenido = resumen,
                     codigoPedido = pedidosActuales.firstOrNull()?.codigoCorto
                 )

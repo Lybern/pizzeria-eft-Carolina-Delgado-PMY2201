@@ -175,7 +175,7 @@ object AuthRepositoryLocal : AuthRepository {
 
         NotificacionRepositoryLocal.registrar(
             destinatarioCorreo = nuevaCuenta.correo,
-            titulo = "¡Bienvenido/a a Artisan Leña!",
+            titulo = "¡Bienvenido/a a Napoli Brava!",
             mensaje = "Tu cuenta fue creada con éxito. Disfruta tu focaccia de cortesía y 15% DCTO de temporada.",
             tipo = TipoNotificacion.PROMOCION
         )
@@ -270,7 +270,7 @@ object AuthRepositoryLocal : AuthRepository {
         NotificacionRepositoryLocal.registrar(
             destinatarioCorreo = actualizada.correo,
             titulo = "Contraseña restablecida con éxito",
-            mensaje = "Tu contraseña ha sido actualizada de forma segura con cifrado SHA-256.",
+            mensaje = "Tu contraseña ha sido actualizada correctamente.",
             tipo = TipoNotificacion.SEGURIDAD
         )
     }

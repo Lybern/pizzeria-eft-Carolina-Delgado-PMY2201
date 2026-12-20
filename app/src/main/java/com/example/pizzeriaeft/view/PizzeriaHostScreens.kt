@@ -95,8 +95,8 @@ fun AdminMainScreen(
         containerColor = ObsidianCanvas,
         topBar = {
             BarraSuperiorConMenu(
-                titulo = "PizzeriaApp · Artisan Leña",
-                subtitulo = "Personal: ${cuenta.nombre}",
+                titulo = "Napoli Brava",
+                subtitulo = "Equipo · ${cuenta.nombre}",
                 rutaActual = rutaActual,
                 opciones = opciones,
                 onSeleccionarRuta = navegarA,
@@ -216,7 +216,7 @@ fun ClienteMainScreen(
         containerColor = ObsidianCanvas,
         topBar = {
             BarraSuperiorConMenu(
-                titulo = "Artisan Leña · Clientes",
+                titulo = "Napoli Brava",
                 subtitulo = "Hola, ${cuenta.nombre}",
                 rutaActual = rutaActual,
                 opciones = opciones,

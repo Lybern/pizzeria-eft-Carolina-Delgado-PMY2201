@@ -227,7 +227,7 @@ internal fun NuevoPedidoContent(
                         colors = CardDefaults.cardColors(containerColor = SurfaceHigh)
                     ) {
                         Column(modifier = Modifier.padding(14.dp)) {
-                            StitchPillBadge(texto = "INTENT IMPLÍCITO ACTION_SEND RECIBIDO")
+                            StitchPillBadge(texto = "NOTA RECIBIDA")
                             Spacer(modifier = Modifier.height(6.dp))
                             Text(
                                 text = "Nota precargada desde otra app: \"$textoExternoRecibido\"",
@@ -284,7 +284,7 @@ internal fun NuevoPedidoContent(
                                 color = WarmFlour
                             )
                             Text(
-                                text = "Enlace directo: pizzeria://pedido/${confirmado.codigoCorto}",
+                                text = "Código de seguimiento: #${confirmado.codigoCorto}",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = GoldenAmber
                             )
@@ -298,7 +298,7 @@ internal fun NuevoPedidoContent(
                                     shape = RoundedCornerShape(12.dp),
                                     colors = ButtonDefaults.buttonColors(containerColor = EmberPrimary)
                                 ) {
-                                    Text("Seguir (Deep Link)", style = MaterialTheme.typography.labelMedium)
+                                    Text("Ver seguimiento", style = MaterialTheme.typography.labelMedium)
                                 }
                                 OutlinedButton(
                                     onClick = { onCompartirPedido(confirmado) },

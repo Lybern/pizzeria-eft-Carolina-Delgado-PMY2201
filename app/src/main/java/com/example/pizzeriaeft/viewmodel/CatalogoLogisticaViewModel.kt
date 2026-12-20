@@ -193,7 +193,7 @@ class CatalogoLogisticaViewModel(
                     ingredientes = ingredientes,
                     categoria = e.pizzaCategoria,
                     imagenKey = e.pizzaImagen,
-                    insignia = if (descuento > 0) "OFERTA -$descuento%" else "ARTISAN",
+                    insignia = if (descuento > 0) "OFERTA -$descuento%" else "DE LA CASA",
                     disponible = true,
                     descuentoEspecialPorcentaje = descuento
                 )

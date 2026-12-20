@@ -106,7 +106,7 @@ fun IndicadorProgresoCard(
                             color = WarmFlour
                         )
                         Text(
-                            text = "Procesando sin bloquear la interfaz...",
+                            text = "Un momento, por favor...",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -245,7 +245,7 @@ fun BannerSistemaCard(
                     )
                     Column {
                         Text(
-                            text = if (estado.modoAvionActivo) "Modo Avión Activo" else "Monitor Android en Vivo",
+                            text = if (estado.modoAvionActivo) "Sin conexión · Modo Avión" else "Sincronización Activa",
                             style = MaterialTheme.typography.labelLarge,
                             color = if (alertaActiva) GoldenAmber else WildBasilLight
                         )
@@ -273,7 +273,7 @@ fun BannerSistemaCard(
             ) {
                 Column(modifier = Modifier.padding(top = 10.dp)) {
                     Text(
-                        text = "Service: ${estado.ultimoMensajeServicio}",
+                        text = "Última actividad: ${estado.ultimoMensajeServicio}",
                         style = MaterialTheme.typography.bodySmall,
                         color = EmberPrimary
                     )

@@ -132,7 +132,7 @@ class AuthViewModel(
                 modo = ModoAuth.LOGIN,
                 correo = "admin@pizzeria.cl",
                 contrasenia = "Admin1234",
-                mensajeEstado = "Credenciales de Personal Autorizado cargadas.",
+                mensajeEstado = "Credenciales de Personal cargadas.",
                 esError = false
             )
         }
@@ -145,7 +145,7 @@ class AuthViewModel(
                 modo = ModoAuth.LOGIN,
                 correo = "carolina@pizzeria.cl",
                 contrasenia = "Cliente1234",
-                mensajeEstado = "Credenciales de Cliente VIP cargadas.",
+                mensajeEstado = "Credenciales de Cliente cargadas.",
                 esError = false
             )
         }
@@ -159,7 +159,7 @@ class AuthViewModel(
 
     internal suspend fun ejecutarInicioSesion(onExito: (CuentaUsuario) -> Unit = {}): CuentaUsuario? {
         val estado = _uiState.value
-        _uiState.update { it.copy(cargando = true, mensajeCarga = "Verificando credenciales seguras...", mensajeEstado = "", esError = false) }
+        _uiState.update { it.copy(cargando = true, mensajeCarga = "Verificando tus datos...", mensajeEstado = "", esError = false) }
         return try {
             if (demoraSimuladaMs > 0) delay(demoraSimuladaMs)
             val cuenta = authRepository.iniciarSesion(estado.correo, estado.contrasenia)
@@ -191,7 +191,7 @@ class AuthViewModel(
 
     internal suspend fun ejecutarRegistroCliente(onExito: (CuentaUsuario) -> Unit = {}): CuentaUsuario? {
         val e = _uiState.value
-        _uiState.update { it.copy(cargando = true, mensajeCarga = "Creando cuenta y cifrando contraseña...", mensajeEstado = "", esError = false) }
+        _uiState.update { it.copy(cargando = true, mensajeCarga = "Creando tu cuenta...", mensajeEstado = "", esError = false) }
         return try {
             if (demoraSimuladaMs > 0) delay(demoraSimuladaMs)
             val cuenta = authRepository.registrarCliente(
@@ -298,7 +298,7 @@ class AuthViewModel(
 
     internal suspend fun ejecutarRestablecimientoContrasenia(): Boolean {
         val estado = _uiState.value
-        _uiState.update { it.copy(cargando = true, mensajeCarga = "Actualizando contraseña con SHA-256...", mensajeEstado = "", esError = false) }
+        _uiState.update { it.copy(cargando = true, mensajeCarga = "Guardando tu nueva contraseña...", mensajeEstado = "", esError = false) }
         return try {
             if (demoraSimuladaMs > 0) delay(demoraSimuladaMs)
             authRepository.restablecerContrasenia(

@@ -111,7 +111,7 @@ fun AdminDashboardScreen(
                         AnimacionHornoLottie(modifier = Modifier.size(72.dp))
                         Spacer(modifier = Modifier.width(12.dp))
                         Column(modifier = Modifier.weight(1f)) {
-                            StitchPillBadge(texto = "PANEL OPERATIVO EN VIVO", colorTexto = GoldenAmber)
+                            StitchPillBadge(texto = "PANEL DEL LOCAL", colorTexto = GoldenAmber)
                             Spacer(modifier = Modifier.height(6.dp))
                             Text("Hola, ${nombreOperador.substringBefore(" ")}", style = MaterialTheme.typography.headlineSmall, color = WarmFlour)
                             Text(
@@ -161,7 +161,7 @@ fun AdminDashboardScreen(
                         modifier = Modifier.weight(1f).height(46.dp),
                         shape = RoundedCornerShape(12.dp)
                     ) {
-                        Text("Seguimiento / SQL", style = MaterialTheme.typography.labelMedium)
+                        Text("Seguimiento", style = MaterialTheme.typography.labelMedium)
                     }
                 }
                 OutlinedButton(
@@ -171,7 +171,7 @@ fun AdminDashboardScreen(
                 ) {
                     Icon(Icons.Default.Notifications, contentDescription = null, tint = GoldenAmber, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Disparar Alerta Automática de Promoción", color = GoldenAmber, style = MaterialTheme.typography.labelMedium)
+                    Text("Enviar Promoción a Clientes", color = GoldenAmber, style = MaterialTheme.typography.labelMedium)
                 }
             }
         }

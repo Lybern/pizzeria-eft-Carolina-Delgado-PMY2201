@@ -56,7 +56,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.pizzeriaeft.model.EstadoPedido
 import com.example.pizzeriaeft.model.Pedido
-import com.example.pizzeriaeft.provider.PedidosContract
 import com.example.pizzeriaeft.provider.PedidosDatabaseHelper
 import com.example.pizzeriaeft.receiver.EstadoSistemaUi
 import com.example.pizzeriaeft.view.components.AvisoEstadoAnimado
@@ -126,7 +125,7 @@ fun SeguimientoPedidosScreen(
             } else {
                 PedidosDatabaseHelper.exportarDesdeContentProvider(context)
             }
-            onCompartirTexto("Exportación SQLite Pedidos · PizzeriaApp", reporte)
+            onCompartirTexto("Respaldo de Pedidos · Napoli Brava", reporte)
         },
         onConsultaChange = viewModel::onConsultaChange,
         onEstadoFiltroChange = viewModel::onEstadoFiltroChange,
@@ -186,10 +185,10 @@ internal fun SeguimientoPedidosContent(
                 },
                 title = {
                     Column {
-                        Text("Seguimiento en Vivo & SQLite", style = MaterialTheme.typography.titleMedium)
+                        Text("Seguimiento de Pedidos", style = MaterialTheme.typography.titleMedium)
                         Text(
-                            text = estado.codigoDestacado?.let { "Enlace directo: #$it" }
-                                ?: "Pedidos en tiempo real, Service y ContentProvider",
+                            text = estado.codigoDestacado?.let { "Pedido #$it" }
+                                ?: "Estado de entregas y respaldo local",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -224,10 +223,10 @@ internal fun SeguimientoPedidosContent(
                         colors = CardDefaults.cardColors(containerColor = SurfaceHigh)
                     ) {
                         Column(modifier = Modifier.padding(14.dp)) {
-                            StitchPillBadge(texto = "DEEP LINK ACTION_VIEW RESUELTO")
+                            StitchPillBadge(texto = "ENLACE DIRECTO")
                             Spacer(modifier = Modifier.height(6.dp))
                             Text(
-                                text = "URI recibida: $origenEnlace",
+                                text = estado.codigoDestacado?.let { "Mostrando el pedido #$it" } ?: "Pedido localizado",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = WarmFlour
                             )
@@ -263,12 +262,12 @@ internal fun SeguimientoPedidosContent(
                         ) {
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = "PedidosContentProvider (SQLite)",
+                                    text = "Respaldo Local de Pedidos",
                                     style = MaterialTheme.typography.titleSmall,
                                     color = WarmFlour
                                 )
                                 Text(
-                                    text = PedidosContract.CONTENT_URI.toString(),
+                                    text = "Consulta y exporta el historial actualizado",
                                     style = MaterialTheme.typography.labelSmall,
                                     color = GoldenAmber
                                 )
@@ -290,7 +289,7 @@ internal fun SeguimientoPedidosContent(
                                 shape = RoundedCornerShape(12.dp),
                                 colors = ButtonDefaults.buttonColors(containerColor = EmberPrimary)
                             ) {
-                                Text("Consultar SQLite", style = MaterialTheme.typography.labelMedium)
+                                Text("Ver registro", style = MaterialTheme.typography.labelMedium)
                             }
                             OutlinedButton(
                                 onClick = onCompartirReporteProvider,

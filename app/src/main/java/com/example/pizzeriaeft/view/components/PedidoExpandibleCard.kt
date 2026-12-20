@@ -201,7 +201,7 @@ fun PedidoExpandibleCard(
                             }
                             if (modoPersonal && pedido.estado.esActivo && onFusionarPedido != null) {
                                 DropdownMenuItem(
-                                    text = { Text("Fusionar con otro activo (+)") },
+                                    text = { Text("Combinar con otro pedido") },
                                     onClick = {
                                         menuContextual = false
                                         onFusionarPedido()

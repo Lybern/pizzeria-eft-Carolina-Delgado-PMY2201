@@ -43,7 +43,7 @@ interface PedidoRepository {
         modalidadEntrega: ModalidadEntrega,
         direccionEntrega: String,
         preferenciasEntrega: String,
-        actor: String = "Personal PizzeriaApp"
+        actor: String = "Equipo Napoli Brava"
     ): Pedido
 
     /** Actualiza dirección, modalidad o preferencias de un pedido aún activo. */
@@ -52,7 +52,7 @@ interface PedidoRepository {
         modalidadEntrega: ModalidadEntrega,
         direccionEntrega: String,
         preferenciasEntrega: String,
-        actor: String = "Personal PizzeriaApp"
+        actor: String = "Equipo Napoli Brava"
     ): Pedido
 
     /** Asigna un repartidor específico o automáticamente el más cercano disponible. */

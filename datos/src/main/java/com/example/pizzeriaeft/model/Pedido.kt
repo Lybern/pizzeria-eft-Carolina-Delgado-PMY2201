@@ -230,8 +230,8 @@ data class Pedido(
         val ahora = System.currentTimeMillis()
         val eventoFusion = EventoPedido(
             estado = this.estado,
-            descripcion = "Pedidos #${this.codigoCorto} y #${otro.codigoCorto} fusionados mediante operador '+'",
-            actor = "Sistema PizzeriaApp",
+            descripcion = "Pedidos #${this.codigoCorto} y #${otro.codigoCorto} combinados en una sola orden",
+            actor = "Napoli Brava",
             timestampEpochMs = ahora
         )
 
@@ -252,7 +252,7 @@ data class Pedido(
 
     /** Comprobante estructurado para compartir vía Intent implícito `ACTION_SEND`. */
     fun resumenParaCompartir(): String = buildString {
-        appendLine("PizzeriaApp · Artisan Leña — Comprobante #$codigoCorto")
+        appendLine("Napoli Brava — Comprobante #$codigoCorto")
         appendLine("Fecha: ${FormatoFecha.fechaCorta(fecha)} | Estado: ${estado.etiqueta}")
         appendLine("Cliente: ${cliente.nombre} (${cliente.telefono})")
         appendLine("Entrega: ${modalidadEntrega.etiqueta} — $direccionEntrega")

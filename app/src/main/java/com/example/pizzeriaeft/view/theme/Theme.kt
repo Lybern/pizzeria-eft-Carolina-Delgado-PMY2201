@@ -63,7 +63,7 @@ val PizzeriaShapes = Shapes(
 )
 
 /**
- * Tema raíz Material 3 de PizzeriaApp · Artisan Leña.
+ * Tema raíz Material 3 de Napoli Brava.
  * Debe envolver el contenido de cada Activity para propagar colores, tipografía y formas.
  */
 @Composable
@@ -88,7 +88,7 @@ private fun PizzeriaThemePreview() {
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 Text(
-                    text = "PizzeriaApp · Artisan Leña",
+                    text = "Napoli Brava",
                     style = MaterialTheme.typography.headlineSmall
                 )
                 Card {

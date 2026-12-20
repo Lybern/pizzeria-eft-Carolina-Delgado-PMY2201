@@ -76,7 +76,7 @@ fun BarraSuperiorConMenu(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Image(
                     painter = painterResource(id = R.drawable.ic_logo_pizzeria),
-                    contentDescription = "Logotipo PizzeriaApp Artisan Leña",
+                    contentDescription = "Logotipo Napoli Brava",
                     modifier = Modifier.size(36.dp)
                 )
                 Spacer(modifier = Modifier.width(10.dp))
@@ -176,8 +176,8 @@ fun BarraSuperiorConMenu(
 private fun BarraSuperiorPreview() {
     PizzeriaEftTheme {
         BarraSuperiorConMenu(
-            titulo = "PizzeriaApp · Artisan Leña",
-            subtitulo = "Panel Personal Autorizado",
+            titulo = "Napoli Brava",
+            subtitulo = "Panel del Local",
             rutaActual = "inicio",
             opciones = emptyList(),
             onSeleccionarRuta = {},

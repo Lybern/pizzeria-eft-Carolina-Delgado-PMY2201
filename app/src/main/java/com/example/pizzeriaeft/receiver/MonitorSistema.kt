@@ -41,8 +41,8 @@ object MonitorSistema {
         val wifi = tieneWifiActivo(context)
         val resumen = when {
             modoAvion -> "Modo avión activo · Sincronización en pausa"
-            wifi -> "Wi-Fi conectado · Sincronización automática activa"
-            else -> "Sin Wi-Fi · Operando en modo local con respaldo SQLite"
+            wifi -> "Wi-Fi conectado · Pedidos sincronizados"
+            else -> "Sin Wi-Fi · Guardando pedidos localmente"
         }
         _estado.update { actual ->
             actual.copy(
@@ -55,7 +55,7 @@ object MonitorSistema {
 
     fun registrarCambioWifi(wifiActivo: Boolean) {
         val msg = if (wifiActivo) {
-            "Wi-Fi conectado: sincronizando pedidos con SQLite..."
+            "Wi-Fi conectado: sincronizando pedidos..."
         } else {
             "Wi-Fi desconectado: los pedidos continúan respaldados localmente."
         }

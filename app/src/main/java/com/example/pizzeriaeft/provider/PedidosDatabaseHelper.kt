@@ -129,11 +129,11 @@ class PedidosDatabaseHelper(context: Context) : SQLiteOpenHelper(
             }
 
             val texto = if (lineas.isEmpty()) {
-                "No existen pedidos registrados en ${PedidosContract.CONTENT_URI}."
+                "No existen pedidos registrados en el respaldo local."
             } else {
                 buildString {
-                    appendLine("Exportación ContentProvider (${PedidosContract.CONTENT_URI})")
-                    appendLine("Total registros SQLite: ${lineas.size}")
+                    appendLine("Respaldo de Pedidos · Napoli Brava")
+                    appendLine("Total registros guardados: ${lineas.size}")
                     appendLine("---")
                     lineas.forEach { appendLine(it) }
                 }

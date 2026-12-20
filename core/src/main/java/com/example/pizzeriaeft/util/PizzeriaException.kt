@@ -1,7 +1,7 @@
 package com.example.pizzeriaeft.util
 
 /**
- * Jerarquía sellada de excepciones de dominio para PizzeriaApp · Artisan Leña.
+ * Jerarquía sellada de excepciones de dominio para Napoli Brava.
  *
  * Permite capturar y diferenciar cada tipo de fallo operativo o de validación
  * mediante `try / catch` específicos sin provocar cierres inesperados de la app,

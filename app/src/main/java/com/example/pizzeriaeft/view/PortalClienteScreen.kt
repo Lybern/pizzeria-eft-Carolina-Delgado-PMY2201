@@ -397,7 +397,7 @@ fun ClienteMisPedidosScreen(
         item(key = "header_mis_pedidos") {
             Column {
                 Text("Mis Pedidos e Historial", style = MaterialTheme.typography.headlineSmall, color = WarmFlour)
-                Text("Seguimiento en tiempo real de tus órdenes en Artisan Leña (${pedidos.size})", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("Seguimiento en tiempo real de tus pedidos en Napoli Brava (${pedidos.size})", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
         item(key = "aviso_mis_pedidos") {

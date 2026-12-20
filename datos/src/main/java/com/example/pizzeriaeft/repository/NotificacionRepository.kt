@@ -92,7 +92,7 @@ object NotificacionRepositoryLocal : NotificacionRepository {
         val titulo = if (cliente != null) {
             "Promoción especial para ${cliente.nombre.substringBefore(" ")}"
         } else {
-            "Promoción Artisan Leña · -${Promociones.DESCUENTO_TEMPORADA_PORCENTAJE}%"
+            "Promoción Napoli Brava · -${Promociones.DESCUENTO_TEMPORADA_PORCENTAJE}%"
         }
         return registrar(
             destinatarioCorreo = cliente?.correo,
@@ -120,7 +120,7 @@ object NotificacionRepositoryLocal : NotificacionRepository {
             NotificacionApp(
                 id = "not-01",
                 destinatarioCorreo = null,
-                titulo = "Semana Artisan Leña · 15% DCTO",
+                titulo = "Semana Napoli Brava · 15% DCTO",
                 mensaje = "Vigencia ${Promociones.descripcionVigencia()}: 15% automático en todo el menú + envío gratis sobre $ 25.000.",
                 tipo = TipoNotificacion.PROMOCION,
                 timestampEpochMs = ahora - 3_600_000L * 2

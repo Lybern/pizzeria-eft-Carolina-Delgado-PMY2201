@@ -101,7 +101,7 @@ class DominioYCalculosTest {
         val fusion = p1 + p2
         assertEquals(2, fusion.cantidadTotalPizzas)
         assertEquals("Sin picante | Extra servilletas", fusion.preferenciasEntrega)
-        assertTrue(fusion.historialEventos.any { it.descripcion.contains("fusionados") })
+        assertTrue(fusion.historialEventos.any { it.descripcion.contains("combinados") })
     }
 
     @Test

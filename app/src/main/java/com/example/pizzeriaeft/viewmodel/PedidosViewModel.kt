@@ -259,14 +259,14 @@ class PedidosViewModel(
     fun vaciarCarrito() = _uiState.update { it.copy(itemsCarrito = emptyList(), ultimoPedidoConfirmado = null) }
 
     fun confirmarPedidoDesdeCarrito(
-        actor: String = "Personal PizzeriaApp",
+        actor: String = "Equipo Napoli Brava",
         onCreado: (Pedido) -> Unit = {}
     ) {
         viewModelScope.launch { ejecutarConfirmarPedido(actor, onCreado) }
     }
 
     internal suspend fun ejecutarConfirmarPedido(
-        actor: String = "Personal PizzeriaApp",
+        actor: String = "Equipo Napoli Brava",
         onCreado: (Pedido) -> Unit = {}
     ): Pedido? {
         val e = _uiState.value
@@ -333,7 +333,7 @@ class PedidosViewModel(
 
     internal suspend fun ejecutarAvanzarEstado(
         pedidoId: String,
-        actor: String = "Personal PizzeriaApp",
+        actor: String = "Equipo Napoli Brava",
         onActualizado: (Pedido) -> Unit = {}
     ): Pedido? {
         _uiState.update { it.copy(cargando = true, mensajeCarga = "Actualizando estado y notificando...", mensajeEstado = "", esError = false) }
@@ -446,7 +446,7 @@ class PedidosViewModel(
     /** Fusiona dos pedidos activos del mismo cliente usando el operador `+` de `Pedido`. */
     fun fusionarConOtroPedidoActivo(pedidoId: String) {
         viewModelScope.launch {
-            _uiState.update { it.copy(cargando = true, mensajeCarga = "Fusionando pedidos con operador '+'...", mensajeEstado = "", esError = false) }
+            _uiState.update { it.copy(cargando = true, mensajeCarga = "Combinando pedidos...", mensajeEstado = "", esError = false) }
             try {
                 if (demoraSimuladaMs > 0) delay(demoraSimuladaMs)
                 val base = pedidoRepository.buscarPorId(pedidoId)

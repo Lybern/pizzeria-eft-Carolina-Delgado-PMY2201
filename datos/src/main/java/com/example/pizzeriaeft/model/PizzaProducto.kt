@@ -17,7 +17,7 @@ annotation class Promocionable(
 )
 
 /**
- * Categorías oficiales del catálogo de PizzeriaApp · Artisan Leña.
+ * Categorías oficiales del catálogo de Napoli Brava.
  */
 enum class CategoriaPizza(val etiqueta: String) {
     ROJAS("Pizzas Rojas"),

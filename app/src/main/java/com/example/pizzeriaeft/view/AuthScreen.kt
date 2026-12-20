@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -150,6 +151,7 @@ internal fun AuthScreenContent(
         modifier = modifier
             .fillMaxSize()
             .background(ObsidianCanvas)
+            .systemBarsPadding()
             .alpha(alphaEntrada)
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 20.dp, vertical = 18.dp),
@@ -172,7 +174,7 @@ internal fun AuthScreenContent(
             contentAlignment = Alignment.Center
         ) {
             Image(
-                painter = painterResource(id = R.drawable.pizza_welcome),
+                painter = painterResource(id = R.drawable.pizza_margherita),
                 contentDescription = "Pizza Napolitana Artisan Leña",
                 modifier = Modifier
                     .size(86.dp)
